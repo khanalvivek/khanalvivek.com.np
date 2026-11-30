@@ -1,0 +1,11 @@
+{
+  "name": "vivek-khanal-portfolio",
+  "version": "1.0.0",
+  "description": "Multi-page BIM Portfolio and Nepal 3D Geology Digital Twin for Vivek Khanal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Vivek Khanal",
+  "license": "MIT"
+}

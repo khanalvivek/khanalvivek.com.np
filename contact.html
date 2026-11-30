@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Vivek Khanal — BIM &amp; Civil Engineering Specialist</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="blueprint-grid-bg"></div>
+  <canvas id="ambient-canvas"></canvas>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">VK</div>
+        <div class="brand-text">
+          <span class="brand-name">Vivek Khanal</span>
+          <span class="brand-sub">BIM • Structural • Nepal Digital Twin</span>
+        </div>
+      </a>
+      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="portfolio.html" >Portfolio</a></li>
+          <li><a href="geology.html" >Geology</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-status-pill">
+        <span class="status-dot"></span>
+        <span id="server-status-text">KATHMANDU • ISO 19650-3</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow-tag">DIRECT COLLABORATION &amp; PROJECT INQUIRIES</div>
+            <h1 class="hero-title" style="font-size:clamp(2rem, 3.8vw, 3.1rem);">Connect with <span class="gradient-text">Vivek Khanal</span></h1>
+            <p class="section-subtitle">Available for international remote BIM coordination, LOD 200–450 Revit modeling, Scan-to-BIM point cloud conversions, steel detailing, and GIS digital twin development.</p>
+          </div>
+        </div>
+        <div class="contact-grid">
+          <div style="display:flex; flex-direction:column; gap:1.25rem;" class="reveal">
+            <div class="glass-card">
+              <span class="eyebrow-tag">BASE OF OPERATIONS</span>
+              <h2 style="font-family:var(--font-display); font-size:1.45rem; margin-bottom:0.4rem;">Kathmandu, Nepal</h2>
+              <p style="font-family:var(--font-mono); font-size:0.8rem; color:var(--cyan); margin-bottom:1.1rem;">27.7172° N, 85.3240° E • UTC +05:45</p>
+              <div style="display:flex; flex-direction:column; gap:0.9rem;">
+                <div><div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">EMAIL</div><a href="mailto:khanalvivek91@gmail.com" style="color:var(--text-primary); text-decoration:none; font-weight:600;">khanalvivek91@gmail.com</a></div>
+                <div><div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">PHONE / WHATSAPP</div><a href="tel:+9779840766633" style="color:var(--text-primary); text-decoration:none; font-weight:600;">+977 9840766633</a></div>
+                <div><div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-muted);">LINKEDIN</div><a href="https://linkedin.com/in/khanalvivek" target="_blank" rel="noopener" style="color:var(--cyan-bright); text-decoration:none; font-weight:600;">linkedin.com/in/khanalvivek ↗</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="glass-card reveal">
+            <h2 style="font-family:var(--font-display); font-size:1.55rem; margin-bottom:1rem;">Send a Project Brief</h2>
+            <form id="contact-form">
+              <div class="form-field"><label for="c-name">Your Full Name *</label><input id="c-name" type="text" required /></div>
+              <div class="form-field"><label for="c-email">Work Email Address *</label><input id="c-email" type="email" required /></div>
+              <div class="form-field"><label for="c-org">Company / Location</label><input id="c-org" type="text" /></div>
+              <div class="form-field">
+                <label for="c-discipline">Project Discipline</label>
+                <select id="c-discipline">
+                  <option value="BIM Modeling (LOD 200-450)">BIM Modeling (LOD 200–450)</option>
+                  <option value="Structural Steel & Connection Detailing">Structural Steel &amp; Connection Detailing</option>
+                  <option value="Scan-to-BIM Point Cloud Conversion">Scan-to-BIM Point Cloud Conversion</option>
+                  <option value="Clash Detection & ISO 19650 Coordination">Clash Detection &amp; ISO 19650 Coordination</option>
+                  <option value="3D GIS / GeoTIFF Digital Twin">3D GIS / GeoTIFF Digital Twin</option>
+                </select>
+              </div>
+              <div class="form-field"><label for="c-message">Project Details &amp; Timeline *</label><textarea id="c-message" rows="5" required></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Send Project Inquiry →</button>
+              <div id="contact-feedback" style="display:none; margin-top:1rem; padding:0.9rem 1rem; border-radius:8px; border:1px solid var(--emerald);"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Vivek Khanal</strong> — khanalvivek91@gmail.com | +977 9840766633</div>
+      <div><a href="index.html" style="color:var(--cyan); text-decoration:none;">← Back to Home</a></div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/contact.js"></script>
+</body>
+</html>
