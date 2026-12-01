@@ -18,10 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
       submittedAt: new Date().toISOString()
     };
 
-    const originalBtnText = submitBtn ? submitBtn.textContent : "Send Project Inquiry →";
+    const originalBtnText = submitBtn ? submitBtn.textContent : "Dispatch Project Brief →";
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending Inquiry...";
+      submitBtn.textContent = "Transmitting Brief...";
     }
 
     try {
@@ -38,8 +38,8 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!res.ok) throw new Error("Local server error");
         const data = await res.json();
         showFeedback(
-          `Inquiry saved locally (Ref: ${data.id}). Vivek Khanal will respond shortly!`,
-          "var(--emerald)"
+          `<strong>Recorded Locally (Ref: ${data.id}).</strong> Your inquiry has been logged and Vivek Khanal will respond shortly.`,
+          "var(--accent-emerald)"
         );
         form.reset();
         return;
@@ -52,7 +52,7 @@ document.addEventListener("DOMContentLoaded", () => {
           Accept: "application/json"
         },
         body: JSON.stringify({
-          _subject: `[Portfolio Inquiry] ${payload.discipline} — ${payload.name}`,
+          _subject: `[khanalvivek.com.np] ${payload.discipline} — ${payload.name}`,
           _template: "table",
           _captcha: "false",
           Name: payload.name,
@@ -66,20 +66,20 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!res.ok) throw new Error("Submission failed");
 
       showFeedback(
-        `Thank you, ${payload.name}! Your project brief has been sent directly to ${recipientEmail}.`,
-        "var(--emerald)"
+        `<strong>Dispatch Confirmed.</strong> Thank you, ${payload.name}—your project brief has been delivered directly to ${recipientEmail}.`,
+        "var(--accent-emerald)"
       );
       form.reset();
     } catch {
-      const subject = encodeURIComponent(`[${payload.discipline}] Project Inquiry from ${payload.name}`);
+      const subject = encodeURIComponent(`[${payload.discipline}] Project Brief from ${payload.name}`);
       const body = encodeURIComponent(
-        `Name: ${payload.name}\nEmail: ${payload.email}\nCompany/Location: ${payload.organization}\nDiscipline: ${payload.discipline}\n\nProject Details:\n${payload.message}`
+        `Name: ${payload.name}\nEmail: ${payload.email}\nCompany/Location: ${payload.organization}\nDiscipline: ${payload.discipline}\n\nProject Brief:\n${payload.message}`
       );
       const mailto = `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
 
       showFeedback(
-        `Direct send was blocked by your browser/network. <a href="${mailto}" style="color:var(--cyan-bright); text-decoration:underline; font-weight:600;">Click here to send via your email app →</a>`,
-        "var(--amber)"
+        `Direct transmission was blocked by your network/browser. <a href="${mailto}" style="color:var(--accent-cyan-bright); text-decoration:underline; font-weight:600;">Open pre-filled brief in your email client →</a>`,
+        "var(--accent-brass)"
       );
     } finally {
       if (submitBtn) {
@@ -92,7 +92,8 @@ document.addEventListener("DOMContentLoaded", () => {
   function showFeedback(html, borderColor) {
     feedback.style.display = "block";
     feedback.style.borderColor = borderColor;
-    feedback.style.background = "rgba(9, 13, 22, 0.9)";
+    feedback.style.background = "var(--bg-elevated)";
+    feedback.style.fontSize = "0.9rem";
     feedback.innerHTML = html;
   }
 });

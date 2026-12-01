@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" width="140" height="140" role="img" aria-label="Vivek Khanal Surveying & ISO 19650 Seal">
+  <circle cx="70" cy="70" r="62" fill="none" stroke="rgba(212,163,89,0.5)" stroke-width="1" stroke-dasharray="4 3"/>
+  <circle cx="70" cy="70" r="48" fill="none" stroke="rgba(56,189,248,0.4)" stroke-width="0.9"/>
+  <line x1="70" y1="4" x2="70" y2="24" stroke="#38BDF8" stroke-width="1.2"/>
+  <line x1="70" y1="116" x2="70" y2="136" stroke="#38BDF8" stroke-width="1.2"/>
+  <line x1="4" y1="70" x2="24" y2="70" stroke="#38BDF8" stroke-width="1.2"/>
+  <line x1="116" y1="70" x2="136" y2="70" stroke="#38BDF8" stroke-width="1.2"/>
+  <polygon points="70,32 76,70 70,108 64,70" fill="rgba(212,163,89,0.35)" stroke="#D4A359" stroke-width="1"/>
+  <circle cx="70" cy="70" r="4" fill="#38BDF8"/>
+  <text x="70" y="66" text-anchor="middle" fill="#F3EFE6" font-family="IBM Plex Mono, monospace" font-size="8" letter-spacing="1.5">ISO 19650</text>
+  <text x="70" y="81" text-anchor="middle" fill="#D4A359" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="1.2">27.71°N</text>
+</svg>

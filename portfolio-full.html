@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Vivek Khanal — BIM &amp; Structural Engineering Projects</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+  <div class="blueprint-grid-bg"></div>
+  <canvas id="ambient-canvas"></canvas>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <div class="brand-mark">VK</div>
+        <div class="brand-text">
+          <span class="brand-name">Vivek Khanal</span>
+          <span class="brand-sub">BIM • Structural • Nepal Digital Twin</span>
+        </div>
+      </a>
+      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Menu">☰</button>
+      <nav>
+        <ul id="primary-nav-links" class="nav-links">
+          <li><a href="index.html" >Home</a></li>
+          <li><a href="portfolio.html" class="active">Portfolio</a></li>
+          <li><a href="geology.html" >Geology</a></li>
+          <li><a href="contact.html" >Contact</a></li>
+        </ul>
+      </nav>
+      <div class="nav-status-pill">
+        <span class="status-dot"></span>
+        <span id="server-status-text">KATHMANDU • ISO 19650-3</span>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="hero" style="padding-bottom:2rem;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <div class="eyebrow-tag">VERIFIED BIM &amp; ENGINEERING DOSSIER</div>
+            <h1 class="hero-title" style="font-size:clamp(2rem, 3.8vw, 3.1rem);"><span class="gradient-text">Vivek Khanal</span> — Project Portfolio</h1>
+            <p class="section-subtitle">Coordinated LOD 200–450 Revit models, GFC construction sheet sets, multi-layer facade assemblies, steel connection families, and Scan-to-BIM deliverables across 5 countries.</p>
+          </div>
+          <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+            <a href="assets/docs/Vivek_Khanal_CV_Portfolio.pdf" target="_blank" class="btn btn-amber btn-sm">Download Original PDF</a>
+            <a href="#interactive-3d-section" class="btn btn-outline btn-sm">Jump to 3D BIM Inspector ↓</a>
+          </div>
+        </div>
+        <div class="filter-bar reveal">
+          <button class="filter-btn active" data-filter="all">All Projects (08)</button>
+          <button class="filter-btn" data-filter="residential">Residential &amp; Facade</button>
+          <button class="filter-btn" data-filter="industrial">Industrial &amp; Structural Steel</button>
+          <button class="filter-btn" data-filter="scantobim">Scan-to-BIM &amp; Venues</button>
+          <button class="filter-btn" data-filter="commercial">Hospitality</button>
+          <button class="filter-btn" data-filter="urban">Urban Masterplan</button>
+        </div>
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <section id="interactive-3d-section" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow-tag">REAL-TIME WEBGL 3D ASSEMBLY VIEWER</span>
+            <h2 class="section-title">Interactive 3D BIM &amp; Steel Connection Inspector</h2>
+            <p class="section-subtitle">Orbit, zoom, toggle wireframe, or explode structural assemblies (<code>assets/models/*.glb</code>), or preview your own exported Revit <code>.glb</code> file.</p>
+          </div>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">+ Preview Custom .GLB Model<input id="custom-glb-input" type="file" accept=".glb,.gltf" hidden /></label>
+        </div>
+        <div class="bim-viewer-shell reveal">
+          <div class="viewer-sidebar">
+            <div style="font-family:var(--font-mono); font-size:0.76rem; color:var(--cyan);">SELECT BIM / STRUCTURAL MODEL</div>
+            <div id="model-selector-list" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+            <div style="background:rgba(9,13,22,0.75); border:1px solid var(--border-subtle); border-radius:10px; padding:0.9rem; margin-top:auto;">
+              <label style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.75rem; color:var(--text-secondary); margin-bottom:0.4rem;"><span>Exploded Assembly View</span><span style="color:var(--amber);">Drag Slider</span></label>
+              <input id="slider-explode" type="range" min="0" max="1" step="0.02" value="0" style="width:100%; accent-color:var(--amber);" />
+            </div>
+          </div>
+          <div class="viewer-canvas-box">
+            <canvas id="bim-3d-canvas"></canvas>
+            <div class="viewer-toolbar">
+              <span id="viewer-status-hud" style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan-bright);">Initializing 3D Engine...</span>
+              <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                <button id="btn-toggle-wireframe" class="btn btn-outline btn-sm">Wireframe Mode</button>
+                <button id="btn-toggle-rotate" class="btn btn-outline btn-sm">Pause Spin</button>
+                <button id="btn-reset-cam" class="btn btn-primary btn-sm">Reset View</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container cv-grid">
+        <div class="glass-card reveal">
+          <span class="eyebrow-tag">CAREER TRACK RECORD</span>
+          <h2 style="font-family:var(--font-display); font-size:1.65rem; margin-bottom:1.35rem;">Professional Experience</h2>
+          <div id="cv-timeline" class="timeline"></div>
+        </div>
+        <div style="display:flex; flex-direction:column; gap:1.5rem;">
+          <div class="glass-card reveal">
+            <span class="eyebrow-tag">TECHNICAL STACK</span>
+            <h2 style="font-family:var(--font-display); font-size:1.5rem; margin-bottom:1.15rem;">BIM &amp; Engineering Proficiency</h2>
+            <div id="cv-skills"></div>
+          </div>
+          <div class="glass-card reveal">
+            <span class="eyebrow-tag">CERTIFICATION &amp; EDUCATION</span>
+            <h3 style="color:var(--amber); margin-bottom:0.35rem;">Level 3 Information Manager — ISO 19650 (Plannerly)</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary); margin-bottom:1rem;">Open BIM &amp; Common Data Environment (CDE) Information Management certified.</p>
+            <h3 style="color:var(--cyan); margin-bottom:0.35rem;">Diploma in Civil Engineering</h3>
+            <p style="font-size:0.9rem; color:var(--text-secondary);">Rambhadevi Technical College, Nepal (Graduated 2022).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true"><div class="modal-dialog"><div id="modal-body-content"></div></div></div>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><strong>Vivek Khanal</strong> — BIM Modeler, Civil &amp; Structural Specialist • ISO 19650 Level 3</div>
+      <div><a href="geology.html" style="color:var(--cyan); text-decoration:none;">Next: Nepal 3D Geology Twin →</a></div>
+    </div>
+  </footer>
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/portfolio-3d.js"></script>
+</body>
+</html>

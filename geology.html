@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nepal 3D Geology Digital Twin | Vivek Khanal</title>
+  <title>Nepal 3D Geology Digital Twin | Vivek Khanal — Spatial Atlas</title>
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -12,111 +12,169 @@
 <body>
   <div class="blueprint-grid-bg"></div>
   <canvas id="ambient-canvas"></canvas>
+
+  <div class="editorial-dateline">
+    <div class="container dateline-inner">
+      <span>MONOGRAPH VOL. I // KATHMANDU, NEPAL — 27.7172° N, 85.3240° E</span>
+      <span>ISO 19650-3 INFORMATION MANAGEMENT • BIM &amp; SPATIAL DIGITAL TWINS</span>
+    </div>
+  </div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div class="brand-mark">VK</div>
         <div class="brand-text">
           <span class="brand-name">Vivek Khanal</span>
-          <span class="brand-sub">BIM • Structural • Nepal Digital Twin</span>
+          <span class="brand-sub">BIM • Structural • Spatial Atlas</span>
         </div>
       </a>
-      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Menu">☰</button>
+      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
       <nav>
         <ul id="primary-nav-links" class="nav-links">
-          <li><a href="index.html" >Home</a></li>
-          <li><a href="portfolio.html" >Portfolio</a></li>
-          <li><a href="geology.html" class="active">Geology</a></li>
-          <li><a href="contact.html" >Contact</a></li>
+          <li><a href="index.html">Index</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="geology.html" class="active">Geology Atlas</a></li>
+          <li><a href="contact.html">Correspondence</a></li>
         </ul>
       </nav>
-      <div class="nav-status-pill">
-        <span class="status-dot"></span>
-        <span id="server-status-text">KATHMANDU • ISO 19650-3</span>
+      <div class="nav-actions-right">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch Editorial Theme">☀ Vellum</button>
+        <div class="nav-status-pill">
+          <span class="status-dot"></span>
+          <span id="server-status-text">KATHMANDU • ONLINE</span>
+        </div>
       </div>
     </div>
+    <div id="reading-progress" class="reading-progress-bar"></div>
   </header>
+
   <main>
-    <section class="hero" style="padding-bottom:2rem;">
+    <section class="hero" style="padding-bottom:2.5rem;">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <div class="eyebrow-tag">GEOSPATIAL DIGITAL TWIN • GEOTIFF (.TIF) ENGINE</div>
-            <h1 class="hero-title" style="font-size:clamp(2rem, 3.8vw, 3.1rem);"><span class="gradient-text">Nepal 3D Geological</span> &amp; Topographic Digital Twin</h1>
-            <p class="section-subtitle">Reads <code>assets/geotiff/nepal_dem_preview.tif</code> (WGS84 EPSG:4326) to build a 3D tectonic &amp; elevation twin of Nepal. Replace that file anytime or drag &amp; drop any <code>.tif</code> DEM directly below.</p>
+            <div class="eyebrow-tag">PLATE II // GEOSPATIAL DIGITAL TWIN • GEOTIFF (.TIF) ENGINE</div>
+            <h1 class="editorial-title" style="font-size:clamp(2.25rem, 4.2vw, 3.6rem);">
+              Nepal 3D <em>Geological &amp; Topographic</em> Atlas
+            </h1>
+            <p class="section-subtitle">
+              Synthesizes WGS84 (EPSG:4326) raster elevation data from <code>assets/geotiff/nepal_dem_preview.tif</code> into an interactive WebGL relief model. Drop any custom GeoTIFF DEM below to inspect stratigraphy, hillshade relief, and tectonic thrust boundaries.
+            </p>
           </div>
         </div>
+
         <div class="geology-workspace reveal">
           <aside class="geo-controls">
             <div>
-              <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--cyan); margin-bottom:0.45rem;">GEOTIFF (.TIF) RASTER INPUT</div>
+              <div style="font-family:var(--font-mono); font-size:0.7rem; letter-spacing:0.08em; color:var(--accent-brass); margin-bottom:0.45rem;">GEOTIFF (.TIF) RASTER INPUT</div>
               <div id="tif-dropzone" class="tif-dropzone">
-                <div style="font-size:1.35rem; margin-bottom:0.25rem;">🗺️</div>
-                <div style="font-weight:600; font-size:0.9rem;">Replace or Preview .TIF File</div>
-                <div style="font-size:0.76rem; color:var(--text-secondary); margin-top:0.2rem;">Click or drop any GeoTIFF DEM here (or replace <code>assets/geotiff/nepal_dem_preview.tif</code>)</div>
+                <div style="font-family:var(--font-serif); font-style:italic; font-size:1.35rem; color:var(--accent-brass);">⊕ Load Raster DEM</div>
+                <div style="font-weight:600; font-size:0.86rem; margin-top:0.2rem;">Drop or Select .TIF / .TIFF File</div>
+                <div style="font-size:0.74rem; color:var(--ink-secondary); margin-top:0.2rem;">Replaces active terrain mesh in real time</div>
                 <input id="tif-file-input" type="file" accept=".tif,.tiff" hidden />
               </div>
             </div>
+
             <div class="control-group">
-              <label><span>Visualization Shader</span></label>
+              <label><span>Surface Shader Mode</span></label>
               <div style="display:grid; grid-template-columns:1fr; gap:0.4rem;">
                 <button class="filter-btn active" data-color-mode="hypsometric">Hypsometric Elevation Ramp</button>
                 <button class="filter-btn" data-color-mode="geology">Geological Stratigraphy Units</button>
                 <button class="filter-btn" data-color-mode="slope">Slope &amp; Tectonic Relief</button>
               </div>
             </div>
+
             <div class="control-group">
-              <label><span>Vertical Exaggeration</span><span id="val-exag" style="color:var(--amber);">3.5×</span></label>
+              <label><span>Vertical Exaggeration</span><span id="val-exag" style="color:var(--accent-brass);">3.5×</span></label>
               <input id="ctrl-exag" type="range" min="1.0" max="8.0" step="0.1" value="3.5" />
             </div>
+
             <div class="control-group">
-              <label><span>Hillshade Sun Azimuth</span><span id="val-sun" style="color:var(--cyan);">315°</span></label>
+              <label><span>Hillshade Sun Azimuth</span><span id="val-sun" style="color:var(--accent-cyan-bright);">315°</span></label>
               <input id="ctrl-sun" type="range" min="0" max="360" step="5" value="315" />
             </div>
-            <div style="display:flex; flex-direction:column; gap:0.55rem; font-size:0.86rem;">
+
+            <div style="display:flex; flex-direction:column; gap:0.55rem; font-size:0.84rem; color:var(--ink-secondary);">
               <label style="display:flex; align-items:center; gap:0.55rem; cursor:pointer;"><input id="chk-faults" type="checkbox" checked /><span>Himalayan Thrust Faults (MFT, MBT, MCT, STDS)</span></label>
-              <label style="display:flex; align-items:center; gap:0.55rem; cursor:pointer;"><input id="chk-pins" type="checkbox" checked /><span>Major Peaks &amp; Valley Telemetry Pins</span></label>
+              <label style="display:flex; align-items:center; gap:0.55rem; cursor:pointer;"><input id="chk-pins" type="checkbox" checked /><span>Major Peaks &amp; Basin Telemetry Pins</span></label>
             </div>
-            <button id="btn-cross-section" class="btn btn-outline btn-sm" style="width:100%;">2-Point Geological Cross-Section</button>
-            <div id="geo-raster-meta" style="font-family:var(--font-mono); font-size:0.72rem; color:var(--text-secondary); background:rgba(9,13,22,0.75); padding:0.75rem; border-radius:8px; border:1px solid var(--border-subtle); display:flex; flex-direction:column; gap:0.3rem;">Loading GeoTIFF metadata...</div>
+
+            <button id="btn-cross-section" class="btn btn-amber btn-sm" style="width:100%;">2-Point Geological Cross-Section</button>
+
+            <div id="geo-raster-meta" style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-secondary); background:var(--bg-elevated); padding:0.8rem; border-radius:var(--radius-xs); border:1px solid var(--rule-hairline); display:flex; flex-direction:column; gap:0.3rem;">Loading GeoTIFF metadata...</div>
           </aside>
+
           <div>
             <div class="geo-viewport">
               <canvas id="nepal-twin-canvas"></canvas>
               <div class="geo-hud-overlay">
                 <div id="geo-source-hud" class="geo-pill">Initializing Nepal GeoTIFF Engine...</div>
-                <div id="geo-cursor-hud" class="geo-pill" style="color:var(--cyan-bright);">Hover over Nepal terrain for Lat / Lon / Elevation telemetry</div>
+                <div id="geo-cursor-hud" class="geo-pill" style="color:#37D9FF;">Hover terrain for Lat / Lon / Elevation telemetry</div>
               </div>
             </div>
+
             <div class="legend-bar">
-              <span>60m (Terai Plains)</span>
+              <span>60m (Terai Alluvium)</span>
               <div class="legend-gradient"></div>
               <span>8,848.86m (Sagarmatha / High Himalaya)</span>
             </div>
-            <div id="cross-section-panel" class="glass-card" style="display:none; margin-top:1.25rem; padding:1rem;">
-              <div style="font-family:var(--font-mono); font-size:0.78rem; color:var(--amber); margin-bottom:0.5rem;">TOPOGRAPHIC &amp; STRATIGRAPHIC CROSS-SECTION PROFILE</div>
+
+            <div id="cross-section-panel" class="editorial-card" style="display:none; margin-top:1.25rem; padding:1.1rem;">
+              <div style="font-family:var(--font-mono); font-size:0.72rem; letter-spacing:0.08em; color:var(--accent-brass); margin-bottom:0.55rem;">TOPOGRAPHIC &amp; STRATIGRAPHIC CROSS-SECTION PROFILE</div>
               <canvas id="cross-section-canvas"></canvas>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div class="container"><hr class="editorial-rule" /></div>
+
+    <section class="section" style="padding-bottom:2rem;">
+      <div class="container">
+        <div class="section-header reveal">
+          <div>
+            <span class="eyebrow-tag">STRUCTURAL GEOLOGY DIAGRAM</span>
+            <h2 class="section-title">South–North <em>Himalayan Thrust</em> Architecture</h2>
+            <p class="section-subtitle">Schematic transect illustrating the four primary Himalayan tectonic boundaries modeled across the 3D terrain surface.</p>
+          </div>
+        </div>
+        <div class="plate-frame reveal">
+          <span class="plate-corner tl"></span>
+          <span class="plate-corner tr"></span>
+          <span class="plate-corner bl"></span>
+          <span class="plate-corner br"></span>
+          <img src="assets/svg/plate-himalaya-section.svg" alt="Himalayan Tectonic Thrust System Cross Section" style="width:100%; height:auto; display:block;" />
+        </div>
+      </div>
+    </section>
+
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow-tag">PHYSIOGRAPHIC &amp; TECTONIC INDEX</span>
-            <h2 class="section-title">Key Elevation &amp; Geological Reference Nodes</h2>
+            <span class="eyebrow-tag">PHYSIOGRAPHIC GAZETTEER</span>
+            <h2 class="section-title">Key Elevation &amp; <em>Tectonic Reference</em> Nodes</h2>
           </div>
         </div>
-        <div id="landmark-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1rem;" class="reveal"></div>
+        <div id="landmark-list" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(270px, 1fr)); gap:1.15rem;" class="reveal"></div>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container footer-inner">
-      <div><strong>Vivek Khanal</strong> — Nepal 3D Geological &amp; Geospatial Digital Twin</div>
-      <div><a href="contact.html" style="color:var(--cyan); text-decoration:none;">Discuss GIS &amp; BIM Projects →</a></div>
+      <div>
+        <span style="font-family:var(--font-serif); font-size:1.15rem; color:var(--ink-primary); font-weight:600;">Vivek Khanal</span>
+        <span style="font-family:var(--font-mono); font-size:0.74rem; margin-left:0.65rem;">COLOPHON // ISO 19650-3 LEVEL 3 INFORMATION MANAGER • KATHMANDU</span>
+      </div>
+      <div style="display:flex; gap:1.35rem; font-family:var(--font-mono); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em;">
+        <a href="index.html" style="color:var(--ink-secondary); text-decoration:none;">Index</a>
+        <a href="portfolio.html" style="color:var(--ink-secondary); text-decoration:none;">Portfolio</a>
+        <a href="geology.html" style="color:var(--accent-brass); text-decoration:none;">Geology Atlas</a>
+        <a href="contact.html" style="color:var(--ink-secondary); text-decoration:none;">Correspondence</a>
+      </div>
     </div>
   </footer>
   <script src="js/config.js"></script>

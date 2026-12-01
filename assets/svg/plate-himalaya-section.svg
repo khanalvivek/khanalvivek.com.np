@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" height="100%" role="img" aria-label="Himalayan Tectonic Thrust System Cross Section">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(56,189,248,0.10)"/>
+      <stop offset="100%" stop-color="rgba(10,13,18,0.0)"/>
+    </linearGradient>
+    <linearGradient id="rockGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(16,185,129,0.22)"/>
+      <stop offset="30%" stop-color="rgba(212,163,89,0.24)"/>
+      <stop offset="62%" stop-color="rgba(56,189,248,0.24)"/>
+      <stop offset="85%" stop-color="rgba(244,63,94,0.24)"/>
+      <stop offset="100%" stop-color="rgba(243,239,230,0.22)"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="880" height="280" fill="url(#skyGrad)"/>
+  <rect x="10" y="10" width="860" height="260" fill="none" stroke="rgba(243,239,230,0.16)" stroke-width="1"/>
+
+  <text x="26" y="34" fill="#D4A359" font-family="IBM Plex Mono, monospace" font-size="10" letter-spacing="1.8">PLATE II // SOUTH–NORTH HIMALAYAN TECTONIC TRANSECT (TERAI TO HIGH HIMALAYA)</text>
+  <text x="854" y="34" text-anchor="end" fill="#94A3B8" font-family="IBM Plex Mono, monospace" font-size="10">DATUM: WGS84 / EPSG:4326</text>
+
+  <!-- Topographic Profile Fill -->
+  <path d="M 30 220 L 145 216 L 195 186 L 245 194 L 310 154 L 385 162 L 460 128 L 535 138 L 625 78 L 675 52 L 718 88 L 765 74 L 845 96 L 845 232 L 30 232 Z"
+        fill="url(#rockGrad)" stroke="#F3EFE6" stroke-width="1.6"/>
+
+  <!-- Major Thrust Fault Planes -->
+  <line x1="152" y1="232" x2="188" y2="188" stroke="#10B981" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="275" y1="232" x2="335" y2="156" stroke="#F59E0B" stroke-width="1.8" stroke-dasharray="5 3"/>
+  <line x1="510" y1="232" x2="588" y2="104" stroke="#F43F5E" stroke-width="2" stroke-dasharray="5 3"/>
+  <line x1="695" y1="232" x2="742" y2="80" stroke="#38BDF8" stroke-width="1.8" stroke-dasharray="5 3"/>
+
+  <!-- Fault Labels -->
+  <g font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600">
+    <text x="155" y="176" fill="#10B981">MFT</text>
+    <text x="315" y="144" fill="#F59E0B">MBT</text>
+    <text x="562" y="94" fill="#F43F5E">MCT</text>
+    <text x="744" y="68" fill="#38BDF8">STDS</text>
+  </g>
+
+  <!-- Peak & Region Callouts -->
+  <circle cx="675" cy="52" r="3.5" fill="#D4A359"/>
+  <text x="675" y="43" text-anchor="middle" fill="#F3EFE6" font-family="IBM Plex Mono, monospace" font-size="9">SAGARMATHA 8,848.86m</text>
+
+  <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#94A3B8" text-anchor="middle">
+    <text x="90" y="252">TERAI ALLUVIUM</text>
+    <text x="225" y="252">SIWALIK HILLS</text>
+    <text x="415" y="252">LESSER HIMALAYA</text>
+    <text x="620" y="252">HIGHER HIMALAYA</text>
+    <text x="795" y="252">TIBETAN TETHYS</text>
+  </g>
+</svg>

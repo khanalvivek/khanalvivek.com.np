@@ -9,11 +9,15 @@ document.addEventListener("DOMContentLoaded", async () => {
   bindGeoControls();
   const wrap = document.getElementById("landmark-list");
   if (wrap) {
-    wrap.innerHTML = (window.SITE_CONFIG?.geology?.landmarks || []).map((p) => `
-      <div class="glass-card" style="padding:0.95rem 1.1rem;">
-        <div style="display:flex; justify-content:space-between;"><strong>${p.name}</strong><span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--amber);">${p.elev}</span></div>
-        <div style="font-family:var(--font-mono); font-size:0.72rem; color:var(--cyan);">${p.lat.toFixed(3)}°N, ${p.lon.toFixed(3)}°E</div>
-        <div style="font-size:0.8rem; color:var(--text-secondary);">${p.zone}</div>
+    wrap.innerHTML = (window.SITE_CONFIG?.geology?.landmarks || []).map((p, i) => `
+      <div class="editorial-card" style="padding:1.15rem 1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.35rem;">
+          <span style="font-family:var(--font-mono); font-size:0.68rem; color:var(--accent-brass);">NODE 0${i + 1}</span>
+          <span style="font-family:var(--font-mono); font-size:0.75rem; color:var(--accent-cyan-bright);">${p.elev}</span>
+        </div>
+        <div style="font-family:var(--font-serif); font-size:1.25rem; font-weight:600; margin-bottom:0.25rem;">${p.name}</div>
+        <div style="font-family:var(--font-mono); font-size:0.7rem; color:var(--ink-muted); margin-bottom:0.35rem;">${p.lat.toFixed(3)}°N, ${p.lon.toFixed(3)}°E</div>
+        <div style="font-size:0.82rem; color:var(--ink-secondary);">${p.zone}</div>
       </div>`).join("");
   }
   const tifPath = window.SITE_CONFIG?.geology?.tifPath || "assets/geotiff/nepal_dem_preview.tif";
@@ -210,14 +214,50 @@ function drawCrossSection(p1, p2) {
   const panel = document.getElementById("cross-section-panel"), canvas = document.getElementById("cross-section-canvas");
   if (!panel || !canvas) return;
   panel.style.display = "block";
-  const ctx = canvas.getContext("2d"), w = (canvas.width = canvas.parentElement.clientWidth - 28), h = (canvas.height = 170);
-  ctx.fillStyle = "#080C15"; ctx.fillRect(0, 0, w, h);
-  ctx.beginPath(); ctx.moveTo(0, h - 20);
-  for (let i = 0; i <= 80; i++) {
-    const t = i / 80, elev = sampleElev(p1.lon + (p2.lon - p1.lon) * t, p1.lat + (p2.lat - p1.lat) * t);
-    ctx.lineTo(t * w, h - 20 - (elev / 9200) * (h - 38));
+  const ctx = canvas.getContext("2d"), w = (canvas.width = canvas.parentElement.clientWidth - 32), h = (canvas.height = 195);
+  ctx.fillStyle = "#090D14";
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.font = "10px 'IBM Plex Mono', monospace";
+  [0, 3000, 6000, 8848].forEach((m) => {
+    const y = h - 24 - (m / 9200) * (h - 46);
+    ctx.strokeStyle = "rgba(243, 239, 230, 0.12)";
+    ctx.setLineDash([3, 4]);
+    ctx.beginPath();
+    ctx.moveTo(48, y);
+    ctx.lineTo(w - 14, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = "#94A3B8";
+    ctx.fillText(`${m}m`, 6, y + 3);
+  });
+
+  const grad = ctx.createLinearGradient(0, 20, 0, h - 24);
+  grad.addColorStop(0, "rgba(212, 163, 89, 0.55)");
+  grad.addColorStop(1, "rgba(56, 189, 248, 0.18)");
+
+  ctx.beginPath();
+  ctx.moveTo(48, h - 24);
+  for (let i = 0; i <= 100; i++) {
+    const t = i / 100;
+    const elev = sampleElev(p1.lon + (p2.lon - p1.lon) * t, p1.lat + (p2.lat - p1.lat) * t);
+    const x = 48 + t * (w - 62);
+    const y = h - 24 - (elev / 9200) * (h - 46);
+    ctx.lineTo(x, y);
   }
-  ctx.lineTo(w, h - 20); ctx.fillStyle = "rgba(56,189,248,0.45)"; ctx.fill();
+  ctx.lineTo(w - 14, h - 24);
+  ctx.closePath();
+  ctx.fillStyle = grad;
+  ctx.fill();
+
+  ctx.strokeStyle = "#F3EFE6";
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+
+  ctx.fillStyle = "#D4A359";
+  ctx.fillText(`A (${p1.lat.toFixed(2)}°N, ${p1.lon.toFixed(2)}°E • ${Math.round(p1.elev)}m)`, 50, h - 7);
+  const endLabel = `B (${p2.lat.toFixed(2)}°N, ${p2.lon.toFixed(2)}°E • ${Math.round(p2.elev)}m)`;
+  ctx.fillText(endLabel, Math.max(220, w - ctx.measureText(endLabel).width - 14), h - 7);
 }
 
 function bindGeoControls() {

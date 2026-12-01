@@ -3,106 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vivek Khanal | BIM Modeler, Civil &amp; Structural Specialist</title>
+  <title>Vivek Khanal — Architectural BIM Monograph &amp; Nepal Spatial Atlas</title>
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <div class="blueprint-grid-bg"></div>
   <canvas id="ambient-canvas"></canvas>
+
+  <div class="editorial-dateline">
+    <div class="container dateline-inner">
+      <span>MONOGRAPH VOL. I // KATHMANDU, NEPAL — 27.7172° N, 85.3240° E</span>
+      <span>ISO 19650-3 INFORMATION MANAGEMENT • BIM &amp; SPATIAL DIGITAL TWINS</span>
+    </div>
+  </div>
+
   <header class="navbar">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
         <div class="brand-mark">VK</div>
         <div class="brand-text">
           <span class="brand-name">Vivek Khanal</span>
-          <span class="brand-sub">BIM • Structural • Nepal Digital Twin</span>
+          <span class="brand-sub">BIM • Structural • Spatial Atlas</span>
         </div>
       </a>
-      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Menu">☰</button>
+      <button id="mobile-nav-toggle" class="mobile-toggle" aria-label="Toggle Navigation">☰</button>
       <nav>
         <ul id="primary-nav-links" class="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="portfolio.html" >Portfolio</a></li>
-          <li><a href="geology.html" >Geology</a></li>
-          <li><a href="contact.html" >Contact</a></li>
+          <li><a href="index.html" class="active">Index</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="geology.html">Geology Atlas</a></li>
+          <li><a href="contact.html">Correspondence</a></li>
         </ul>
       </nav>
-      <div class="nav-status-pill">
-        <span class="status-dot"></span>
-        <span id="server-status-text">KATHMANDU • ISO 19650-3</span>
+      <div class="nav-actions-right">
+        <button id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Switch Editorial Theme">☀ Vellum</button>
+        <div class="nav-status-pill">
+          <span class="status-dot"></span>
+          <span id="server-status-text">KATHMANDU • ONLINE</span>
+        </div>
       </div>
     </div>
+    <div id="reading-progress" class="reading-progress-bar"></div>
   </header>
+
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div class="reveal">
-          <div class="eyebrow-tag">◆ ISO 19650-3 CERTIFIED INFORMATION MANAGER</div>
-          <h1 class="hero-title"><span class="gradient-text">Vivek Khanal</span><br />BIM Engineering &amp; Spatial Digital Twins</h1>
-          <p class="hero-desc">Detail-oriented BIM Modeler and Civil &amp; Structural Specialist delivering coordinated LOD 200–450 Revit models, Scan-to-BIM point cloud conversions, steel connection detailing, and 3D GIS terrain digital twins across the USA, UAE, Saudi Arabia, India, and Nepal.</p>
-          <div class="hero-actions">
-            <a href="portfolio.html" class="btn btn-primary">Explore BIM Portfolio →</a>
-            <a href="geology.html" class="btn btn-amber">Launch Nepal 3D Geology Twin</a>
-            <a href="contact.html" class="btn btn-outline">Get in Touch</a>
+      <div class="container hero-broadsheet">
+        <div>
+          <div class="eyebrow-tag">ISSUE NO. 01 // ARCHITECTURAL BIM &amp; GEOSPATIAL PRACTICE</div>
+          <h1 class="editorial-title">
+            <span class="line-mask"><span>Precision in <em>Structure,</em></span></span>
+            <span class="line-mask"><span>Clarity in <em>Digital Terrain.</em></span></span>
+          </h1>
+          <p class="editorial-lead drop-cap reveal">
+            Vivek Khanal is a Kathmandu-based BIM Modeler, Civil &amp; Structural Specialist, and ISO 19650 Level 3 Information Manager. Working across the United States, the United Arab Emirates, Saudi Arabia, India, and Nepal, his practice bridges LOD 200–450 Revit coordination, steel connection detailing, and interactive 3D GeoTIFF terrain modeling.
+          </p>
+          <div class="hero-actions reveal">
+            <a href="geology.html" class="btn btn-primary">Explore Nepal 3D Geology Atlas →</a>
+            <a href="portfolio.html" class="btn btn-amber">Portfolio (Vol. II Curation)</a>
+            <a href="contact.html" class="btn btn-outline">Direct Correspondence</a>
           </div>
-          <div class="hero-stats">
-            <div class="stat-card"><div class="stat-val" data-counter="5" data-suffix=" Nations">5 Nations</div><div class="stat-label">USA, UAE, KSA, India &amp; Nepal</div></div>
-            <div class="stat-card"><div class="stat-val" data-counter="450" data-prefix="LOD ">LOD 450</div><div class="stat-label">Revit Arch &amp; Structural Precision</div></div>
-            <div class="stat-card"><div class="stat-val" data-counter="19650" data-prefix="ISO ">ISO 19650</div><div class="stat-label">Level 3 Information Manager</div></div>
-            <div class="stat-card"><div class="stat-val" data-counter="8" data-suffix="+ Projects">8+ Projects</div><div class="stat-label">GFC Sets, Stadiums &amp; Industrial</div></div>
+
+          <div class="ledger-stats reveal">
+            <div class="ledger-cell">
+              <div class="stat-val" data-counter="5" data-suffix=" Nations">5 Nations</div>
+              <div class="stat-label">USA • UAE • KSA • IND • NPL</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="stat-val" data-counter="450" data-prefix="LOD ">LOD 450</div>
+              <div class="stat-label">Revit Arch &amp; Steel Detailing</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="stat-val" data-counter="19650" data-prefix="ISO ">ISO 19650</div>
+              <div class="stat-label">Level 3 Information Manager</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="stat-val" data-counter="8" data-suffix="+ Works">8+ Works</div>
+              <div class="stat-label">GFC Sets, Venues &amp; Industry</div>
+            </div>
           </div>
         </div>
-        <div class="hero-stage reveal">
-          <video autoplay loop muted playsinline poster="assets/images/hero_poster.png">
-            <source src="assets/videos/hero_bim_flythrough.mp4" type="video/mp4" />
-            <img src="assets/videos/bim_scan_preview.gif" alt="Vivek Khanal BIM Preview" />
-          </video>
-          <div class="hero-stage-hud">
-            <div class="hud-meta"><strong>LIVE BIM TELEMETRY:</strong> LOD 400 Structural + LiDAR Preview</div>
-            <a href="portfolio.html#interactive-3d-section" class="btn btn-outline btn-sm">Open 3D Viewer</a>
+
+        <div class="plate-frame reveal">
+          <span class="plate-corner tl"></span>
+          <span class="plate-corner tr"></span>
+          <span class="plate-corner bl"></span>
+          <span class="plate-corner br"></span>
+          <div class="plate-media">
+            <video autoplay loop muted playsinline poster="assets/images/hero_poster.png">
+              <source src="assets/videos/hero_bim_flythrough.mp4" type="video/mp4" />
+              <img src="assets/videos/bim_scan_preview.gif" alt="Vivek Khanal BIM &amp; LiDAR Study" />
+            </video>
+          </div>
+          <div class="plate-caption-bar">
+            <span><strong>PLATE I:</strong> LOD 400 STRUCTURAL &amp; POINT-CLOUD STUDY</span>
+            <a href="geology.html" style="color:var(--accent-cyan-bright); text-decoration:none;">OPEN LIVE ATLAS ↗</a>
           </div>
         </div>
       </div>
     </section>
 
+    <div class="container"><hr class="editorial-rule" /></div>
+
     <section class="section">
       <div class="container">
         <div class="section-header reveal">
           <div>
-            <span class="eyebrow-tag">DEDICATED WORKSPACES</span>
-            <h2 class="section-title">Explore Specialized Platforms</h2>
+            <div class="eyebrow-tag">CHAPTER I // INDEX OF WORKSPACES</div>
+            <h2 class="section-title">Curated Plates &amp; <em>Interactive Platforms</em></h2>
+            <p class="section-subtitle">Navigate between the live Himalayan geospatial terrain engine, the upcoming BIM monograph archive, and direct project commissioning.</p>
           </div>
         </div>
+
         <div class="portal-grid">
-          <div class="glass-card reveal">
-            <div class="portal-icon">🏛️</div>
-            <h3>01. BIM &amp; Structural Portfolio</h3>
-            <p style="color:var(--text-secondary); margin:0.6rem 0 1.25rem;">Inspect GFC drawings, multi-layer facades, steel connection families, and interactive <code>.glb</code> 3D models from Siddhi Homes, Origami, Coral Factory SEZ, Lamatar Farmhouse, Caesars Superdome, and Nike Showrooms.</p>
-            <a href="portfolio.html" class="btn btn-primary btn-sm">Open Portfolio Page →</a>
+          <article class="editorial-card reveal">
+            <div class="plate-numeral">
+              <span>Plate I</span>
+              <span class="plate-badge">Under Construction</span>
+            </div>
+            <h3>Architectural &amp; Structural BIM Dossier</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:1.45rem; font-size:0.94rem;">
+              Currently undergoing editorial curation for Volume II—featuring GFC construction sheet sets, multi-layer GRC facade assemblies, bolted steel connection families, and interactive WebGL <code>.glb</code> models.
+            </p>
+            <a href="portfolio.html" class="btn btn-amber btn-sm">View Curation Notice →</a>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="plate-numeral">
+              <span>Plate II</span>
+              <span class="plate-badge live">● Live WebGL Engine</span>
+            </div>
+            <h3>Nepal 3D Geological &amp; Topographic Twin</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:1.45rem; font-size:0.94rem;">
+              An interactive WGS84 GeoTIFF (<code>.tif</code>) terrain observatory mapping Nepal from the Terai plains to Sagarmatha, complete with Himalayan thrust faults (MFT, MBT, MCT, STDS) and live 2-point cross-section profiling.
+            </p>
+            <a href="geology.html" class="btn btn-primary btn-sm">Launch 3D Geology Atlas →</a>
+          </article>
+
+          <article class="editorial-card reveal">
+            <div class="plate-numeral">
+              <span>Plate III</span>
+              <span class="plate-badge live">● Direct Desk</span>
+            </div>
+            <h3>Commissions &amp; Remote BIM Coordination</h3>
+            <p style="color:var(--ink-secondary); margin-bottom:1.45rem; font-size:0.94rem;">
+              Available for international remote Revit modeling (LOD 200–450), Navisworks clash detection, Scan-to-BIM point cloud conversions, custom pyRevit automation, and GIS digital twin development.
+            </p>
+            <a href="contact.html" class="btn btn-outline btn-sm">Send Project Brief →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="container"><hr class="editorial-rule" /></div>
+
+    <section class="section">
+      <div class="container manifesto-grid">
+        <div class="reveal">
+          <div class="eyebrow-tag">CHAPTER II // METHODOLOGY &amp; DRAFTING ETHOS</div>
+          <h2 class="section-title">From Sub-Millimeter <em>Steel Joints</em> to Tectonic Relief</h2>
+          <p style="color:var(--ink-secondary); margin:1rem 0 1.25rem; font-size:0.98rem;">
+            Whether coordinating precast foundations and bolted gusset plates at LOD 400 or draping digital elevation rasters across the High Himalaya, every model is authored as an accountable, information-rich artifact governed by ISO 19650 Common Data Environment standards.
+          </p>
+          <div style="display:flex; align-items:center; gap:1.25rem; margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid var(--rule-hairline);">
+            <img src="assets/svg/plate-compass-seal.svg" alt="ISO 19650 Surveying Seal" class="seal-spin" style="width:74px; height:74px; flex-shrink:0;" />
+            <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--ink-secondary); line-height:1.6;">
+              <strong style="color:var(--accent-brass); display:block;">VERIFIED INFORMATION MANAGEMENT</strong>
+              Plannerly ISO 19650 Level 3 Certified • Revit, AutoCAD, Navisworks, pyRevit &amp; WebGL GeoTIFF Workflows.
+            </div>
           </div>
-          <div class="glass-card reveal">
-            <div class="portal-icon" style="color:var(--amber);">🏔️</div>
-            <h3>02. Nepal 3D Geology Digital Twin</h3>
-            <p style="color:var(--text-secondary); margin:0.6rem 0 1.25rem;">Interactive WebGL terrain engine powered by GeoTIFF (<code>.tif</code>) elevation data of Nepal with Himalayan thrust faults (MFT, MBT, MCT, STDS), stratigraphy shaders, and live cross-section profiling.</p>
-            <a href="geology.html" class="btn btn-amber btn-sm">Launch Nepal Digital Twin →</a>
-          </div>
-          <div class="glass-card reveal">
-            <div class="portal-icon" style="color:var(--emerald);">📡</div>
-            <h3>03. Direct Contact &amp; Consultation</h3>
-            <p style="color:var(--text-secondary); margin:0.6rem 0 1.25rem;">Connect for international remote BIM modeling (LOD 200–450), Navisworks clash coordination, Scan-to-BIM conversion, or GIS digital twin projects.</p>
-            <a href="contact.html" class="btn btn-outline btn-sm">Contact Vivek Khanal →</a>
-          </div>
+        </div>
+
+        <div class="plate-frame reveal">
+          <span class="plate-corner tl"></span>
+          <span class="plate-corner tr"></span>
+          <span class="plate-corner bl"></span>
+          <span class="plate-corner br"></span>
+          <img src="assets/svg/plate-bim-axonometric.svg" alt="Axonometric BIM Structural Drafting Plate" style="width:100%; height:auto; display:block;" />
         </div>
       </div>
     </section>
   </main>
+
   <footer class="footer">
     <div class="container footer-inner">
-      <div><strong>Vivek Khanal</strong> — BIM Modeler, Civil &amp; Structural Specialist • ISO 19650 Level 3 Information Manager</div>
-      <div style="display:flex; gap:1.25rem; font-family:var(--font-mono); font-size:0.78rem;">
-        <a href="portfolio.html" style="color:var(--cyan); text-decoration:none;">Portfolio</a>
-        <a href="geology.html" style="color:var(--cyan); text-decoration:none;">Nepal Geology Twin</a>
-        <a href="contact.html" style="color:var(--cyan); text-decoration:none;">Contact</a>
+      <div>
+        <span style="font-family:var(--font-serif); font-size:1.15rem; color:var(--ink-primary); font-weight:600;">Vivek Khanal</span>
+        <span style="font-family:var(--font-mono); font-size:0.74rem; margin-left:0.65rem;">COLOPHON // ISO 19650-3 LEVEL 3 INFORMATION MANAGER • KATHMANDU</span>
+      </div>
+      <div style="display:flex; gap:1.35rem; font-family:var(--font-mono); font-size:0.74rem; text-transform:uppercase; letter-spacing:0.08em;">
+        <a href="index.html" style="color:var(--ink-secondary); text-decoration:none;">Index</a>
+        <a href="portfolio.html" style="color:var(--ink-secondary); text-decoration:none;">Portfolio</a>
+        <a href="geology.html" style="color:var(--accent-brass); text-decoration:none;">Geology Atlas</a>
+        <a href="contact.html" style="color:var(--ink-secondary); text-decoration:none;">Correspondence</a>
       </div>
     </div>
   </footer>
